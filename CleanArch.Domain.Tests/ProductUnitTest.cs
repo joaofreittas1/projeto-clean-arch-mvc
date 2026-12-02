@@ -58,7 +58,7 @@ public  class ProductUnitTest
     [Fact]
     public void Create_Product_InvalidPriceValue_ExceptionDomainNegativeValue()
     {
-        Action action = () => new Product(1, "Product name", "Product description", -10.0m, 5, "product image");
+        Action action = () => new Product(1, "Product name", "Product description", -10.0m, 99, "");
         action.Should().Throw<CleanArch.Domain.Validation.DomainExceptionValidation>().WithMessage("O preço do produto não pode ser negativo");
     }
 
